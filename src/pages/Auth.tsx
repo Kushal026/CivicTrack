@@ -1,13 +1,13 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
-import { Eye } from "lucide-react";
-import { Link } from "react-router-dom";
+import CivicTrackLogo from "@/components/CivicTrackLogo";
+import { Loader2 } from "lucide-react";
 
 const Auth = () => {
   const [isLogin, setIsLogin] = useState(true);
@@ -49,7 +49,7 @@ const Auth = () => {
 
         toast({
           title: "Welcome back!",
-          description: "You've successfully logged in.",
+          description: "You've successfully signed in to CivicTrack.",
         });
       } else {
         const { error } = await supabase.auth.signUp({
@@ -67,13 +67,13 @@ const Auth = () => {
 
         toast({
           title: "Account created!",
-          description: "Welcome to Urban Eye.",
+          description: "Welcome to CivicTrack.",
         });
       }
-    } catch (error: any) {
+    } catch (error: unknown) {
       toast({
-        title: "Error",
-        description: error.message,
+        title: "Authentication error",
+        description: error instanceof Error ? error.message : "An unexpected error occurred.",
         variant: "destructive",
       });
     } finally {
@@ -82,48 +82,53 @@ const Auth = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary/10 via-background to-secondary/10 px-4">
+    <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-secondary/5 via-background to-primary/10 px-4 py-12">
       <div className="w-full max-w-md">
-        <Link to="/" className="flex items-center justify-center gap-2 mb-8">
-          <Eye className="h-8 w-8 text-primary" />
-          <span className="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-            Urban Eye
-          </span>
-        </Link>
+        <div className="flex justify-center mb-8">
+          <Link
+            to="/"
+            className="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            aria-label="CivicTrack Home"
+          >
+            <CivicTrackLogo size="lg" showTagline />
+          </Link>
+        </div>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>{isLogin ? "Welcome Back" : "Create Account"}</CardTitle>
+        <Card className="shadow-[var(--shadow-card)] border-t-4 border-t-primary">
+          <CardHeader className="space-y-1">
+            <CardTitle className="text-2xl">{isLogin ? "Sign In" : "Create Account"}</CardTitle>
             <CardDescription>
               {isLogin
-                ? "Sign in to report and track civic issues"
-                : "Join us in making your city better"}
+                ? "Sign in to report, upvote, and track civic issues"
+                : "Join CivicTrack to help improve your community"}
             </CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-4">
               {!isLogin && (
                 <div className="space-y-2">
-                  <Label htmlFor="name">Name</Label>
+                  <Label htmlFor="name">Full Name</Label>
                   <Input
                     id="name"
                     type="text"
-                    placeholder="Enter your name"
+                    placeholder="Enter your full name"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     required={!isLogin}
+                    autoComplete="name"
                   />
                 </div>
               )}
               <div className="space-y-2">
-                <Label htmlFor="email">Email</Label>
+                <Label htmlFor="email">Email Address</Label>
                 <Input
                   id="email"
                   type="email"
-                  placeholder="Enter your email"
+                  placeholder="name@example.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
+                  autoComplete="email"
                 />
               </div>
               <div className="space-y-2">
@@ -136,18 +141,29 @@ const Auth = () => {
                   onChange={(e) => setPassword(e.target.value)}
                   required
                   minLength={6}
+                  autoComplete={isLogin ? "current-password" : "new-password"}
                 />
               </div>
               <Button type="submit" className="w-full" disabled={loading}>
-                {loading ? "Loading..." : isLogin ? "Sign In" : "Sign Up"}
+                {loading ? (
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    {isLogin ? "Signing In..." : "Creating Account..."}
+                  </>
+                ) : isLogin ? (
+                  "Sign In"
+                ) : (
+                  "Create Account"
+                )}
               </Button>
             </form>
 
-            <div className="mt-4 text-center text-sm">
+            <div className="mt-5 pt-4 border-t text-center text-sm text-muted-foreground">
               {isLogin ? "Don't have an account? " : "Already have an account? "}
               <button
+                type="button"
                 onClick={() => setIsLogin(!isLogin)}
-                className="text-primary hover:underline font-medium"
+                className="text-primary hover:underline font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
               >
                 {isLogin ? "Sign Up" : "Sign In"}
               </button>

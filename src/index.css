@@ -2,106 +2,100 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* CivicTrack Design System — Municipal Technology Palette
+ * Deep Navy, Civic Blue, Crisp White, and Subtle Teal Accents.
+ * All color tokens use HSL values.
+ */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 210 24% 16%;
+    --background: 210 33% 99%;
+    --foreground: 216 54% 14%;
 
     --card: 0 0% 100%;
-    --card-foreground: 210 24% 16%;
+    --card-foreground: 216 54% 14%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 210 24% 16%;
+    --popover-foreground: 216 54% 14%;
 
-    --primary: 186 100% 42%;
+    --primary: 217 82% 46%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 100% 26%;
+    --secondary: 216 64% 16%;
     --secondary-foreground: 0 0% 100%;
 
-    --muted: 210 20% 96%;
-    --muted-foreground: 210 12% 46%;
+    --muted: 214 32% 95%;
+    --muted-foreground: 215 18% 44%;
 
-    --accent: 24 95% 53%;
+    --accent: 175 72% 38%;
     --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 78% 55%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 210 20% 90%;
-    --input: 210 20% 90%;
-    --ring: 186 100% 42%;
+    --border: 214 26% 89%;
+    --input: 214 26% 88%;
+    --ring: 217 82% 46%;
 
-    --radius: 0.75rem;
-    
-    /* Urban Eye custom tokens */
-    --civic-teal: 186 100% 42%;
-    --civic-blue: 210 100% 26%;
-    --civic-orange: 24 95% 53%;
-    --gradient-hero: linear-gradient(135deg, hsl(186 100% 42%), hsl(210 100% 36%));
-    --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.08);
-    --shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.12);
+    --radius: 0.625rem;
 
-    --sidebar-background: 0 0% 98%;
+    /* CivicTrack custom tokens */
+    --civic-navy: 216 64% 16%;
+    --civic-blue: 217 82% 46%;
+    --civic-teal: 175 72% 38%;
+    --gradient-hero: linear-gradient(135deg, hsl(216 64% 16%), hsl(217 82% 40%));
+    --shadow-card: 0 1px 3px rgba(15, 37, 68, 0.06), 0 4px 12px rgba(15, 37, 68, 0.04);
+    --shadow-hover: 0 6px 20px rgba(15, 37, 68, 0.1);
 
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-background: 216 64% 16%;
+    --sidebar-foreground: 210 33% 96%;
+    --sidebar-primary: 217 82% 52%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 216 52% 23%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 216 45% 24%;
+    --sidebar-ring: 175 72% 38%;
   }
 
   .dark {
-    --background: 210 24% 10%;
-    --foreground: 0 0% 98%;
+    --background: 217 48% 8%;
+    --foreground: 210 33% 97%;
 
-    --card: 210 24% 12%;
-    --card-foreground: 0 0% 98%;
+    --card: 217 44% 11%;
+    --card-foreground: 210 33% 97%;
 
-    --popover: 210 24% 12%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 217 44% 11%;
+    --popover-foreground: 210 33% 97%;
 
-    --primary: 186 100% 42%;
+    --primary: 217 88% 56%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 100% 36%;
-    --secondary-foreground: 0 0% 100%;
+    --secondary: 216 50% 22%;
+    --secondary-foreground: 210 33% 97%;
 
-    --muted: 210 20% 20%;
-    --muted-foreground: 210 12% 60%;
+    --muted: 217 34% 16%;
+    --muted-foreground: 215 20% 65%;
 
-    --accent: 24 95% 53%;
+    --accent: 175 68% 42%;
     --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 62.8% 50%;
+    --destructive: 0 65% 50%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 210 20% 20%;
-    --input: 210 20% 20%;
-    --ring: 186 100% 42%;
-    
-    --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.4);
-    --shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.5);
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
+    --border: 217 32% 20%;
+    --input: 217 32% 20%;
+    --ring: 217 88% 56%;
+
+    --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.35);
+    --shadow-hover: 0 6px 20px rgba(0, 0, 0, 0.45);
+    --sidebar-background: 217 52% 9%;
+    --sidebar-foreground: 210 33% 96%;
+    --sidebar-primary: 217 88% 56%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-accent: 217 38% 16%;
+    --sidebar-accent-foreground: 210 33% 98%;
+    --sidebar-border: 217 34% 18%;
+    --sidebar-ring: 175 68% 42%;
   }
 }
 
@@ -111,6 +105,10 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans antialiased selection:bg-primary/15 selection:text-secondary;
+  }
+
+  h1, h2, h3, h4 {
+    @apply tracking-tight;
   }
 }

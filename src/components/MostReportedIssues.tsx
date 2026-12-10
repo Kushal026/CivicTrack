@@ -5,8 +5,8 @@ import { issueTypes } from "@/data/issueTypes";
 import { TrendingUp } from "lucide-react";
 
 interface MostReportedData {
-  issue_type: string;
-  report_count: number;
+  issue_type: string | null;
+  report_count: number | null;
 }
 
 const MostReportedIssues = () => {
@@ -27,7 +27,8 @@ const MostReportedIssues = () => {
     }
   };
 
-  const getIssueInfo = (issueTypeId: string) => {
+  const getIssueInfo = (issueTypeId: string | null) => {
+    if (!issueTypeId) return undefined;
     return issueTypes.find(type => type.id === issueTypeId);
   };
 
@@ -47,11 +48,12 @@ const MostReportedIssues = () => {
           <div className="grid gap-4">
             {mostReported.map((item, index) => {
               const issueInfo = getIssueInfo(item.issue_type);
-              if (!issueInfo) return null;
+              if (!issueInfo || !item.issue_type) return null;
               
               const IconComponent = issueInfo.icon;
               const maxCount = mostReported[0]?.report_count || 1;
-              const percentage = (item.report_count / maxCount) * 100;
+              const count = item.report_count ?? 0;
+              const percentage = (count / maxCount) * 100;
 
               return (
                 <Card key={item.issue_type} className="overflow-hidden">

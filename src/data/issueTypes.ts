@@ -1,68 +1,83 @@
-import { AlertCircle, Trash2, Lightbulb, Droplet, Car, Construction, PawPrint, CloudRain } from "lucide-react";
+import {
+  AlertTriangle,
+  Trash2,
+  Lightbulb,
+  Droplet,
+  Waves,
+  Building2,
+  HelpCircle,
+  type LucideIcon,
+} from "lucide-react";
 
 export interface IssueType {
   id: string;
   name: string;
   description: string;
-  icon: any;
+  icon: LucideIcon;
   defaultDescription: string;
 }
 
 export const issueTypes: IssueType[] = [
   {
-    id: "pothole",
-    name: "Pothole",
-    description: "Road damage that needs repair",
-    icon: AlertCircle,
-    defaultDescription: "There is a pothole on the road that poses a safety hazard for vehicles and pedestrians. Immediate repair is needed to prevent accidents."
+    id: "potholes-road-damage",
+    name: "Potholes and road damage",
+    description: "Potholes, cracked pavement, or damaged roadways",
+    icon: AlertTriangle,
+    defaultDescription:
+      "There is road damage or a pothole at this location posing a hazard to vehicles and pedestrians.",
   },
   {
-    id: "garbage",
-    name: "Garbage Dump",
-    description: "Illegal or overflowing garbage",
+    id: "garbage-waste",
+    name: "Garbage and waste management",
+    description: "Overflowing bins, illegal dumping, or uncollected waste",
     icon: Trash2,
-    defaultDescription: "Garbage has been dumped illegally or waste bins are overflowing in this area. This needs immediate attention for public health and cleanliness."
+    defaultDescription:
+      "Garbage has accumulated or been dumped illegally in this area, requiring municipal sanitation cleanup.",
   },
   {
-    id: "streetlight",
-    name: "Broken Streetlight",
-    description: "Non-functional street lighting",
+    id: "broken-streetlights",
+    name: "Broken streetlights",
+    description: "Non-functional or flickering street lighting",
     icon: Lightbulb,
-    defaultDescription: "The streetlight at this location is not working. This creates safety concerns during nighttime and needs urgent repair."
+    defaultDescription:
+      "The streetlight at this location is non-functional, reducing nighttime visibility and public safety.",
   },
   {
     id: "water-leakage",
-    name: "Water Leakage",
-    description: "Pipe leakage or water wastage",
+    name: "Water leakage",
+    description: "Leaking water mains, pipes, or public taps",
     icon: Droplet,
-    defaultDescription: "There is a water leakage from a pipe or water main. This is causing water wastage and potential damage to the surrounding area."
+    defaultDescription:
+      "There is an active water pipe leakage causing water wastage and potential surface damage.",
   },
   {
-    id: "illegal-parking",
-    name: "Illegal Parking",
-    description: "Vehicles blocking public spaces",
-    icon: Car,
-    defaultDescription: "Vehicles are parked illegally, blocking public access or creating traffic congestion in this area."
+    id: "drainage-sewage",
+    name: "Drainage and sewage",
+    description: "Blocked storm drains, sewage overflow, or open manholes",
+    icon: Waves,
+    defaultDescription:
+      "Blocked drainage or sewage overflow is causing waterlogging and sanitation concerns.",
   },
   {
-    id: "open-manhole",
-    name: "Open Manhole",
-    description: "Uncovered manhole posing danger",
-    icon: Construction,
-    defaultDescription: "An open or damaged manhole cover poses a serious safety risk to pedestrians and vehicles. Immediate action required."
+    id: "damaged-infrastructure",
+    name: "Damaged public infrastructure",
+    description: "Damaged sidewalks, benches, railings, or public facilities",
+    icon: Building2,
+    defaultDescription:
+      "Public infrastructure at this location is damaged and requires municipal inspection and repair.",
   },
   {
-    id: "stray-animals",
-    name: "Stray Animals",
-    description: "Stray animals causing issues",
-    icon: PawPrint,
-    defaultDescription: "Stray animals in this area are causing disturbance or pose safety concerns for residents and pedestrians."
+    id: "other",
+    name: "Other civic issues",
+    description: "Any other public maintenance or safety issue",
+    icon: HelpCircle,
+    defaultDescription:
+      "A civic issue at this location requires municipal review and resolution.",
   },
-  {
-    id: "flooding",
-    name: "Flooding / Waterlogging",
-    description: "Water accumulation in public areas",
-    icon: CloudRain,
-    defaultDescription: "Water accumulation or flooding in this area is causing inconvenience and potential health hazards. Drainage improvement needed."
-  }
 ];
+
+export function getIssueCategoryLabel(categoryId?: string | null): string {
+  if (!categoryId) return "Uncategorized";
+  const match = issueTypes.find((t) => t.id === categoryId);
+  return match ? match.name : categoryId;
+}

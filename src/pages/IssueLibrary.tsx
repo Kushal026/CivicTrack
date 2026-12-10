@@ -2,12 +2,13 @@ import { useNavigate } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { issueTypes } from "@/data/issueTypes";
+import { issueTypes, type IssueType } from "@/data/issueTypes";
 import { useState, useEffect } from "react";
+import type { User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 
 const IssueLibrary = () => {
-  const [user, setUser] = useState<any>(null);
+  const [user, setUser] = useState<User | null>(null);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -22,7 +23,7 @@ const IssueLibrary = () => {
     return () => subscription.unsubscribe();
   }, []);
 
-  const handleSelectIssue = (issueType: any) => {
+  const handleSelectIssue = (issueType: IssueType) => {
     // Navigate to report page with prefilled data
     navigate("/report", {
       state: {
